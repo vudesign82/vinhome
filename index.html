@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Cỗ máy triệu tỷ: Dòng vốn siêu dự án Vingroup &amp; Nghịch lý lãi suất 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Style: Briefing (Warm stone-white paper & crisp white figure cards) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Soft tint tokens derived from palette */
+      --tag-warm-bg: #f5e6c4;
+      --btn-secondary-border: #c8c4b8;
+      --positive-tint: #ebf3ef;
+      --warning-tint: #fdf5e2;
+      --error-tint: #fbeae8;
+      --secondary-tint: #eaf1f4;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --table-row-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.06em;
+
+      /* Semantic & Focus */
+      --positive: #2b6e52;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.35rem + 3.2vw, 3.5rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header & Section Bars */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+      line-height: 1.2;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    /* Typography */
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.09;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 24ch;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.14;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+      max-width: 32ch;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.22;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 64ch;
+    }
+    .prose {
+      max-width: 66ch;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .prose strong {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .muted {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+    }
+    .mono-val {
+      font-family: var(--font-label);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .serif-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Quick Jump Index in Opening */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .chapter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-chip:hover {
+      background: var(--surface-container);
+    }
+    .chapter-chip .index-num {
+      color: var(--secondary);
+    }
+
+    /* Figure Cards & Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2.05rem);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .figure-card .kpi-note {
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .value-accent-secondary { color: var(--secondary); }
+    .value-accent-error { color: var(--error); }
+    .value-accent-tertiary { color: var(--tertiary); }
+
+    /* Asymmetric 2-column narrative + visual layout */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-layout-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Container query wrapper */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .adaptive-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    @container (max-width: 520px) {
+      .adaptive-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Aside / Methodology Callouts */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    /* Tags & Chips */
+    .tag-warm {
+      display: inline-block;
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+      letter-spacing: 0.03em;
+    }
+    .tag-pine {
+      display: inline-block;
+      background: var(--positive-tint);
+      color: var(--positive);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+    }
+    .tag-alert {
+      display: inline-block;
+      background: var(--error-tint);
+      color: var(--error);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .btn-primary {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-secondary {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-secondary.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Sliders & Inputs with Always-Visible Labels */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .control-readout {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .range-input {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      margin: 0;
+    }
+    .num-input {
+      min-height: 44px;
+      width: 92px;
+      padding: 0 var(--space-sm);
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-align: right;
+    }
+    .slider-pair {
+      display: flex;
+      align-items: end;
+      gap: var(--space-md);
+    }
+    .slider-pair .range-wrap {
+      flex: 1 1 auto;
+    }
+
+    /* Stepper / 4-Valve Cards */
+    .valve-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .valve-btn {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-sm);
+      text-align: left;
+      width: 100%;
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .valve-btn:hover {
+      background: var(--surface-container);
+    }
+    .valve-btn.is-active {
+      background: var(--surface-container);
+      box-shadow: inset 4px 0 0 var(--secondary);
+    }
+    .valve-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      color: var(--secondary);
+    }
+    .valve-btn.is-active .valve-badge {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .valve-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.3;
+    }
+    .valve-sub {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      font-size: 0.9375rem;
+    }
+    .briefing-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container-low);
+    }
+    .briefing-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--table-row-border);
+      vertical-align: top;
+    }
+    .briefing-table tr:last-child td {
+      border-bottom: none;
+    }
+    .briefing-table .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* SVG Chart Containers */
+    .viz-box {
+      width: 100%;
+      min-height: 260px;
+      position: relative;
+    }
+    .viz-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Status banner inside simulator */
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+    .status-healthy {
+      background: var(--positive-tint);
+      color: var(--positive);
+    }
+    .status-caution {
+      background: var(--warning-tint);
+      color: var(--tertiary);
+    }
+    .status-critical {
+      background: var(--error-tint);
+      color: var(--error);
+    }
+
+    /* Collapsible details for secondary detail */
+    details.briefing-details {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-md);
+    }
+    details.briefing-details summary {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--secondary);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+    details.briefing-details summary::-webkit-details-marker {
+      display: none;
+    }
+    .details-body {
+      padding-top: var(--space-sm);
+      font-size: 0.9375rem;
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.will-animate {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+      }
+      .split-layout,
+      .split-layout-reverse {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+      .slider-pair {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .num-input {
+        width: 100%;
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING DOSSIER HERO -->
+    <header class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">HỒ SƠ PHÂN TÍCH</span>
+          <span class="dossier-meta">TÀI CHÍNH DOANH NGHIỆP &amp; VĨ MÔ · CUỐI 2026</span>
+        </div>
+        <span class="dossier-meta">NGUỒN TỔNG HỢP: 12/2026</span>
+      </div>
+
+      <h1 class="hero-title">Cỗ máy triệu tỷ: Vingroup lấy tiền và nguồn lực từ đâu để làm cùng lúc nhiều siêu dự án?</h1>
+      <p class="standfirst">Không có doanh nghiệp nào cất sẵn một két sắt chứa hàng triệu tỷ đồng tiền mặt. Bí mật nằm ở tài sản "mỏ neo", đòn bẩy 4 van dòng tiền cuốn chiếu, chuỗi cung ứng dư thừa công suất — và cái giá lãi suất mà nền kinh tế đang phản chiếu vào cuối năm 2026.</p>
+
+      <nav class="chapter-nav" aria-label="Điều hướng nhanh các chương">
+        <button type="button" class="chapter-chip" onclick="scrollToSection('sec-anchor')">
+          <span class="index-num">01</span> Tài sản mỏ neo
+        </button>
+        <button type="button" class="chapter-chip" onclick="scrollToSection('sec-valves')">
+          <span class="index-num">02</span> 4 van dòng tiền &amp; Tử huyệt
+        </button>
+        <button type="button" class="chapter-chip" onclick="scrollToSection('sec-supply')">
+          <span class="index-num">03</span> Vật liệu, máy móc &amp; Nút thắt
+        </button>
+        <button type="button" class="chapter-chip" onclick="scrollToSection('sec-rates')">
+          <span class="index-num">04</span> Nghịch lý lãi suất 2026
+        </button>
+      </nav>
+
+      <div class="kpi-grid">
+        <article class="figure-card">
+          <span class="kpi-label">Vinhomes Global Centre</span>
+          <p class="value">&gt;1,2 triệu tỷ</p>
+          <p class="kpi-note">Tổng vốn dự kiến điều chỉnh; vốn chủ sở hữu tối thiểu 15% (~183.700–183.751 tỷ đồng).</p>
+        </article>
+        <article class="figure-card">
+          <span class="kpi-label">18 dự án trọng điểm (2026–2028)</span>
+          <p class="value value-accent-secondary">752.000+ tỷ</p>
+          <p class="kpi-note">Nhu cầu vốn của nhóm Vingroup, Sun Group, Masterise; đã giải ngân ~176.000 tỷ cuối 12/2026.</p>
+        </article>
+        <article class="figure-card">
+          <span class="kpi-label">Nợ vay Vinhomes (cuối Q3/2026)</span>
+          <p class="value value-accent-tertiary">240.622 tỷ</p>
+          <p class="kpi-note">Tổng dư nợ vay &amp; thuê tài chính tăng mạnh, song song mục tiêu bán hàng 300.000 tỷ đồng năm 2026.</p>
+        </article>
+        <article class="figure-card">
+          <span class="kpi-label">Lãi suất mua nhà thả nổi (12/2026)</span>
+          <p class="value value-accent-error">13–16%/năm</p>
+          <p class="kpi-note">Trong khi lãi suất tiết kiệm quanh 5,4–7%/năm và dư nợ toàn hệ thống tăng ~16% lên 21,5 triệu tỷ.</p>
+        </article>
+      </div>
+    </header>
+
+    <!-- SECTION 01: ANCHOR STRATEGY & LAND RACE -->
+    <section id="sec-anchor" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">CHƯƠNG 01</span>
+          <span class="dossier-meta">CHIẾN LƯỢC TÀI SẢN MỎ NEO &amp; ĐỐI ỨNG QUỸ ĐẤT</span>
+        </div>
+        <span class="index-num">01 / 04</span>
+      </div>
+
+      <h2 class="section-title">Sân vận động Trống Đồng 135.000 chỗ không xây để thu tiền vé — nó định giá cho 1.700 ha đất xung quanh</h2>
+      <p class="standfirst">Tỷ lệ diện tích 73,3 ha trong tổng thể hơn 9.100 ha giải thích lý do Vingroup chấp nhận đầu tư công trình biểu tượng khổng lồ ở vùng ven Hà Nội.</p>
+
+      <div class="split-layout">
+        <div>
+          <p class="prose">Nếu tách riêng Sân vận động VinFast – Trống Đồng (135.000 chỗ) tại phía Nam Hà Nội (khu vực Thường Tín, Thanh Oai), tiền bán vé bóng đá hay concert rất khó bù đắp chi phí xây dựng khổng lồ. Thực chất, sân vận động chỉ là <strong>"mỏ neo" (anchor)</strong> thu hút dòng người và truyền thông để nâng mặt bằng giá cho toàn bộ đại đô thị xung quanh.</p>
+          <p class="prose">Để làm vùng ven bán được nhà liền kề, biệt thự, chung cư và khách sạn ở mức giá cao, chủ đầu tư cần một biểu tượng quy mô "lớn nhất thế giới" đi kèm hạ tầng kết nối như đại lộ rộng <strong>120 m</strong>. Khi tự bỏ vốn làm hạ tầng tầm cỡ ASIAD/World Cup trong giai đoạn mở khóa chính sách <strong>2025–2028</strong>, doanh nghiệp dễ được giao các quỹ đất đối ứng quy mô lớn trước khi khung giá đất và chi phí giải phóng mặt bằng tăng cao hơn.</p>
+
+          <div class="btn-row" role="group" aria-label="Chọn góc nhìn chiến lược">
+            <button type="button" class="btn-secondary is-active" id="anchor-btn-scale" onclick="setAnchorView('scale')">Tỷ lệ quỹ đất (9.100 ha)</button>
+            <button type="button" class="btn-secondary" id="anchor-btn-window" onclick="setAnchorView('window')">Khóa đất 10–15 năm</button>
+            <button type="button" class="btn-secondary" id="anchor-btn-eco" onclick="setAnchorView('eco')">Nuôi hệ sinh thái</button>
+          </div>
+
+          <div class="aside-box" id="anchor-detail-box">
+            <p class="aside-title">GÓC NHÌN 01 · TỶ LỆ TÀI SẢN MỎ NEO</p>
+            <p class="prose" style="margin-bottom:0;"><strong>73,3 ha</strong> sân vận động chỉ chiếm <strong>~0,8%</strong> diện tích Khu đô thị thể thao Olympic (<strong>&gt;9.100 ha</strong>, tổng vốn dự kiến <strong>925.000 tỷ đồng</strong>, quy mô <strong>750.000 dân</strong>). Nhiệm vụ của nó là tạo câu chuyện tăng giá cho <strong>&gt;1.700 ha đất ở thương mại</strong> bao quanh.</p>
+          </div>
+        </div>
+
+        <div class="figure-card card-wrapper">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <h3 class="subhead" style="margin:0;">Bản đồ tỷ lệ Khu đô thị thể thao Olympic</h3>
+            <span class="dossier-meta">9.100+ HA TỔNG THỂ</span>
+          </div>
+          <p class="muted" style="margin-top:0; margin-bottom:var(--space-md);">So sánh diện tích sân vận động mỏ neo với quỹ đất thương mại và hạ tầng đô thị bao quanh.</p>
+
+          <div class="viz-box" style="min-height:290px;">
+            <svg id="anchor-svg" class="viz-svg" viewBox="0 0 540 310" role="img" aria-label="Sơ đồ tỷ lệ diện tích sân vận động 73,3 ha trong khu đô thị 9.100 ha">
+              <!-- Outer urban area: 9,100 ha -->
+              <rect x="12" y="12" width="516" height="248" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="26" y="34" fill="var(--on-surface)" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="11" font-weight="600">TOÀN KHU ĐÔ THỊ THỂ THAO OLYMPIC: &gt;9.100 HA · 925.000 TỶ · 750.000 DÂN</text>
+
+              <!-- 120m boulevard -->
+              <rect id="svg-road" x="26" y="50" width="488" height="22" rx="3" fill="var(--surface-container-high)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="36" y="65" fill="var(--on-surface-variant)" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="10.5" font-weight="500">HẠ TẦNG ĐỐI ỨNG: ĐẠI LỘ KẾT NỐI RỘNG 120 M · TRỤC VÀNH ĐAI 3.5 &amp; 4</text>
+
+              <!-- Commercial residential land >1,700 ha (~18.7% area) -->
+              <rect id="svg-commercial" x="26" y="84" width="210" height="162" rx="4" fill="var(--data-1)" fill-opacity="0.16" stroke="var(--data-1)" stroke-width="1.5"/>
+              <text x="38" y="108" fill="var(--data-1)" font-family="Source Serif 4, serif" font-size="16" font-weight="600">&gt;1.700 ha</text>
+              <text x="38" y="126" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Đất ở thương mại sinh lời</text>
+              <text x="38" y="144" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Liền kề, biệt thự, chung cư,</text>
+              <text x="38" y="159" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">khách sạn hưởng chênh lệch</text>
+              <text x="38" y="174" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">địa tô từ biểu tượng mỏ neo</text>
+              <rect x="38" y="194" width="142" height="24" rx="2" fill="var(--data-1)"/>
+              <text x="46" y="210" fill="var(--on-primary)" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="10.5" font-weight="600">~18,7% DIỆN TÍCH KHU</text>
+
+              <!-- Remaining green, public, sport facilities -->
+              <rect id="svg-public" x="248" y="84" width="266" height="162" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="262" y="108" fill="var(--on-surface-variant)" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="10.5" font-weight="600">HẠ TẦNG CÔNG CỘNG, CÂY XANH, THỂ THAO (~80,5%)</text>
+
+              <!-- Anchor Stadium: 73.3 ha (~0.8% area, visually scaled with label) -->
+              <rect id="svg-stadium" x="266" y="124" width="96" height="62" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="276" y="146" fill="var(--on-primary-container)" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="10.5" font-weight="700">73,3 HA</text>
+              <text x="276" y="162" fill="var(--on-primary-container)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">SVĐ Trống Đồng</text>
+              <text x="276" y="177" fill="var(--on-primary-container)" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="9.5">135.000 CHỖ (~0,8%)</text>
+
+              <!-- Value pull arrow from stadium to commercial land -->
+              <path d="M 262 155 L 242 155" stroke="var(--tertiary)" stroke-width="2.5"/>
+              <polygon points="242,150 232,155 242,160" fill="var(--tertiary)"/>
+
+              <!-- Ecosystem / Risk note inside public box -->
+              <text x="374" y="140" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Tâm điểm hút dòng người</text>
+              <text x="374" y="158" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Rủi ro: sự kiện 100.000+</text>
+              <text x="374" y="173" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">khán giả không diễn ra</text>
+              <text x="374" y="188" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">hàng tuần — phí bảo trì lớn.</text>
+
+              <!-- Footer scale legend -->
+              <rect x="12" y="272" width="14" height="14" rx="2" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1"/>
+              <text x="32" y="283" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Mỏ neo truyền thông (0,8%)</text>
+              <rect x="200" y="272" width="14" height="14" rx="2" fill="var(--data-1)"/>
+              <text x="220" y="283" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Quỹ đất thương mại thu tiền (&gt;18,7%)</text>
+              <rect x="430" y="272" width="14" height="14" rx="2" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1"/>
+              <text x="450" y="283" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Đất hạ tầng</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: 4 CASH FLOW VALVES & LIQUIDITY STRESS TEST -->
+    <section id="sec-valves" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">CHƯƠNG 02</span>
+          <span class="dossier-meta">CỖ MÁY DÒNG TIỀN CUỐN CHIẾU &amp; ĐÒN BẨY TÀI CHÍNH</span>
+        </div>
+        <span class="index-num">02 / 04</span>
+      </div>
+
+      <h2 class="section-title">Từ 15% vốn tự có, bốn "van" dòng tiền vận hành cỗ máy cuốn chiếu — và tử huyệt thanh khoản</h2>
+      <p class="standfirst">Giống như xây một khu chợ khổng lồ: chủ đầu tư chỉ cần vốn ban đầu để dựng cổng chợ, rồi dùng chính tiền đặt cọc và tài sản hình thành trong tương lai để xây tiếp.</p>
+
+      <div class="split-layout-reverse" style="margin-bottom: var(--space-xl);">
+        <div>
+          <p class="prose">Bấm chọn từng "van" dưới đây để theo dõi cách dòng tiền chảy vào công trường mà không cần trữ sẵn hàng trăm nghìn tỷ tiền mặt từ ngày đầu:</p>
+          <div class="valve-list" role="tablist" aria-label="Bốn van dòng tiền của siêu dự án">
+            <button type="button" class="valve-btn is-active" id="valve-btn-1" onclick="selectValve(1)">
+              <span class="valve-badge">01</span>
+              <span>
+                <span class="valve-title" style="display:block;">Bán sỉ quỹ đất &amp; bán "nhà trên giấy"</span>
+                <span class="valve-sub">NGUỒN TIỀN TƯƠI LỚN NHẤT · MỤC TIÊU 300.000 TỶ/NĂM</span>
+              </span>
+              <span class="tag-warm">Chủ lực</span>
+            </button>
+            <button type="button" class="valve-btn" id="valve-btn-2" onclick="selectValve(2)">
+              <span class="valve-badge">02</span>
+              <span>
+                <span class="valve-title" style="display:block;">Thế chấp quyền phát triển đất vay ngân hàng</span>
+                <span class="valve-sub">CƠ CHẾ RIÊNG 18 DỰ ÁN · NGOÀI ROOM TÍN DỤNG</span>
+              </span>
+              <span class="tag-pine">5–10 năm</span>
+            </button>
+            <button type="button" class="valve-btn" id="valve-btn-3" onclick="selectValve(3)">
+              <span class="valve-badge">03</span>
+              <span>
+                <span class="valve-title" style="display:block;">Chiếm dụng vốn chuỗi cung ứng (trả chậm &amp; barter)</span>
+                <span class="valve-sub">CÔNG NỢ 3–6 THÁNG · BẢO LÃNH LC · ĐỔI NHÀ/ĐẤT</span>
+              </span>
+              <span class="tag-warm">Giảm chi tiền mặt</span>
+            </button>
+            <button type="button" class="valve-btn" id="valve-btn-4" onclick="selectValve(4)">
+              <span class="valve-badge">04</span>
+              <span>
+                <span class="valve-title" style="display:block;">Trái phiếu, cổ phần &amp; vay hợp vốn quốc tế</span>
+                <span class="valve-sub">BỔ SUNG GPMB · TÁI CƠ CẤU NỢ 2026–2027</span>
+              </span>
+              <span class="tag-alert">Đáo hạn lớn</span>
+            </button>
+          </div>
+        </div>
+
+        <article class="figure-card" id="valve-detail-panel" aria-live="polite">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <span class="dossier-pill" id="valve-panel-badge">VAN 01 · NGUỒN THU ĐẦU VÀO</span>
+            <span class="mono-val" id="valve-panel-metric" style="font-size:0.875rem; font-weight:600; color:var(--secondary);">30% – 50% – 70% theo tiến độ</span>
+          </div>
+          <h3 class="subhead" id="valve-panel-title">Bán sỉ cho đại gia thứ cấp &amp; thu tiền đặt cọc người mua nhà</h3>
+          <p class="prose" id="valve-panel-desc">Thay vì tự xây hết 9.000 ha, chủ đầu tư hoàn thiện hạ tầng trục chính rồi cắt từng phân khu (vài chục đến vài trăm hecta) bán sỉ ngay cho các tập đoàn ngoại như Mitsubishi, Nomura, CapitaLand hoặc nhà đầu tư thứ cấp để thu hàng chục nghìn tỷ tiền tươi sớm. Song song đó, khách mua lẻ đóng tiền theo tiến độ san nền và dựng phối cảnh (30%–50%–70%), tạo dòng tiền gối đầu trả cho nhà thầu thép, xi măng.</p>
+          <div class="aside-box" style="margin-top:var(--space-md);">
+            <p class="aside-title">MINH HỌA MÔ HÌNH "KHU CHỢ KHỔNG LỒ"</p>
+            <p style="margin:0; font-size:0.9375rem;" id="valve-panel-analogy">Chợ chưa xây xong sạp, tiểu thương đã tranh nhau đặt cọc vì thấy cổng chợ hoành tráng — tiền cọc đó được dùng ngay để xây mái che và mở khu chợ thứ hai.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- INTERACTIVE LIQUIDITY STRESS-TEST SIMULATOR -->
+      <div class="figure-card card-wrapper">
+        <div class="dossier-bar" style="margin-bottom:var(--space-md);">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">MÔ PHỎNG TƯƠNG TÁC</span>
+            <span class="dossier-meta">KIỂM TRA "TỬ HUYỆT THANH KHOẢN" CỦA CỖ MÁY CUỐN CHIẾU</span>
+          </div>
+          <span class="dossier-meta">MÔ HÌNH TỶ LỆ MINH HỌA TỪ NGUỒN</span>
+        </div>
+
+        <p class="prose" style="max-width:72ch; margin-bottom:var(--space-md);">Cỗ máy "lấy mỡ nó rán nó" chạy cực nhanh khi thị trường thuận lợi, nhưng không được phép dừng lại. Hãy điều chỉnh hai biến số sống còn bên dưới — <strong>tốc độ hấp thụ của thị trường nhà ở</strong> và <strong>mặt bằng lãi suất</strong> — để quan sát khi nào dòng tiền tự cân đối và khi nào áp lực nợ vay <strong>240.622 tỷ đồng</strong> cùng chi phí bảo trì công trình khổng lồ tạo ra điểm nghẽn.</p>
+
+        <div class="btn-row" role="group" aria-label="Kịch bản mô phỏng nhanh">
+          <button type="button" class="btn-secondary is-active" id="preset-base" onclick="applySimPreset(95, 10.5, 'base')">Kịch bản cơ sở 2026 (Hấp thụ tốt)</button>
+          <button type="button" class="btn-secondary" id="preset-slow" onclick="applySimPreset(62, 13.0, 'slow')">Thị trường chững lại</button>
+          <button type="button" class="btn-secondary" id="preset-freeze" onclick="applySimPreset(35, 15.5, 'freeze')">Đóng băng &amp; Lãi suất tăng vọt</button>
+        </div>
+
+        <div class="adaptive-inner" style="margin-bottom:var(--space-md);">
+          <div class="control-group">
+            <label class="control-label" for="slider-absorption">
+              <span>Tốc độ hấp thụ thị trường (% mục tiêu 300.000 tỷ)</span>
+              <span class="control-readout" id="readout-absorption">95%</span>
+            </label>
+            <div class="slider-pair">
+              <div class="range-wrap">
+                <input type="range" id="slider-absorption" class="range-input" min="25" max="115" step="1" value="95" oninput="syncAbsorptionFromSlider(this.value)">
+              </div>
+              <div>
+                <label class="dossier-meta" for="num-absorption" style="display:block; margin-bottom:2px;">Nhập %</label>
+                <input type="number" id="num-absorption" class="num-input" min="25" max="115" step="1" value="95" oninput="syncAbsorptionFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="slider-rate">
+              <span>Lãi suất huy động vốn &amp; thả nổi (%/năm)</span>
+              <span class="control-readout" id="readout-rate">10,5%</span>
+            </label>
+            <div class="slider-pair">
+              <div class="range-wrap">
+                <input type="range" id="slider-rate" class="range-input" min="6.5" max="16.5" step="0.5" value="10.5" oninput="syncRateFromSlider(this.value)">
+              </div>
+              <div>
+                <label class="dossier-meta" for="num-rate" style="display:block; margin-bottom:2px;">Nhập %</label>
+                <input type="number" id="num-rate" class="num-input" min="6.5" max="16.5" step="0.5" value="10.5" oninput="syncRateFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="sim-status-banner" class="status-strip status-healthy">
+          <span id="sim-status-label">TRẠNG THÁI: VÒNG QUAY CUỐN CHIẾU THÔNG SUỐT</span>
+          <span class="mono-val" id="sim-net-label">Cán cân dòng tiền minh họa: +22,0 nghìn tỷ / năm</span>
+        </div>
+
+        <div class="viz-box" style="min-height:220px;">
+          <svg id="sim-svg" class="viz-svg" viewBox="0 0 680 220" role="img" aria-label="Biểu đồ so sánh dòng tiền vào và nghĩa vụ chi trả hàng năm trong mô hình minh họa">
+            <!-- Gridlines -->
+            <line x1="210" y1="22" x2="210" y2="180" stroke="var(--outline)" stroke-width="1"/>
+            <line x1="320" y1="22" x2="320" y2="180" stroke="var(--data-context)" stroke-dasharray="3,3" stroke-width="1"/>
+            <line x1="430" y1="22" x2="430" y2="180" stroke="var(--data-context)" stroke-dasharray="3,3" stroke-width="1"/>
+            <line x1="540" y1="22" x2="540" y2="180" stroke="var(--data-context)" stroke-dasharray="3,3" stroke-width="1"/>
+            <line x1="650" y1="22" x2="650" y2="180" stroke="var(--data-context)" stroke-dasharray="3,3" stroke-width="1"/>
+
+            <!-- X Axis ticks (0 to 400k tỷ) -->
+            <text x="210" y="198" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="10">0</text>
+            <text x="320" y="198" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="10">100k tỷ</text>
+            <text x="430" y="198" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="10">200k tỷ</text>
+            <text x="540" y="198" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="10">300k tỷ</text>
+            <text x="650" y="198" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="10">400k tỷ</text>
+
+            <!-- Bar 1: Dòng tiền bán hàng + giải ngân tiến độ -->
+            <text x="198" y="48" text-anchor="end" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Dòng tiền vào (Bán + Giải ngân)</text>
+            <rect id="bar-inflow-sales" x="210" y="32" width="260" height="24" rx="2" fill="var(--data-1)"/>
+            <rect id="bar-inflow-credit" x="470" y="32" width="60" height="24" rx="2" fill="var(--data-3)"/>
+            <text id="lbl-inflow-total" x="538" y="48" fill="var(--on-surface)" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="11.5" font-weight="600">345k tỷ</text>
+
+            <!-- Bar 2: Nghĩa vụ chi trả (Xây dựng + Lãi vay + Đáo hạn & bảo trì) -->
+            <text x="198" y="96" text-anchor="end" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Chi trả (Thi công + Lãi + Nợ)</text>
+            <rect id="bar-out-const" x="210" y="80" width="220" height="24" rx="2" fill="var(--data-context)"/>
+            <rect id="bar-out-interest" x="430" y="80" width="38" height="24" rx="2" fill="var(--data-2)"/>
+            <rect id="bar-out-upkeep" x="468" y="80" width="40" height="24" rx="2" fill="var(--data-4)"/>
+            <text id="lbl-out-total" x="516" y="96" fill="var(--on-surface)" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="11.5" font-weight="600">323k tỷ</text>
+
+            <!-- Bar 3: Áp lực thanh khoản / Cán cân đệm -->
+            <text x="198" y="146" text-anchor="end" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Đệm thanh khoản cuốn chiếu</text>
+            <rect x="210" y="130" width="440" height="24" rx="2" fill="var(--surface-container)"/>
+            <rect id="bar-buffer" x="210" y="130" width="90" height="24" rx="2" fill="var(--data-3)"/>
+            <text id="lbl-buffer-desc" x="310" y="146" fill="var(--on-surface)" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="11" font-weight="600">Đủ gối đầu giai đoạn tiếp theo</text>
+
+            <!-- Legend -->
+            <rect x="12" y="206" width="10" height="10" rx="2" fill="var(--data-1)"/>
+            <text x="26" y="215" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Bán sỉ/lẻ theo tiến độ</text>
+            <rect x="155" y="206" width="10" height="10" rx="2" fill="var(--data-3)"/>
+            <text x="169" y="215" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Giải ngân tín dụng mới</text>
+            <rect x="305" y="206" width="10" height="10" rx="2" fill="var(--data-context)"/>
+            <text x="319" y="215" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Chi công trường (sau trả chậm)</text>
+            <rect x="480" y="206" width="10" height="10" rx="2" fill="var(--data-2)"/>
+            <text x="494" y="215" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Lãi vay (240,6k tỷ)</text>
+            <rect x="595" y="206" width="10" height="10" rx="2" fill="var(--data-4)"/>
+            <text x="609" y="215" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Trái phiếu &amp; bảo trì</text>
+          </svg>
+        </div>
+
+        <p class="muted" id="sim-explanation" style="margin-bottom:0;">Ghi chú mô hình: Dựa trên mục tiêu bán hàng 300.000 tỷ đồng/năm của Vinhomes, dư nợ vay 240.622 tỷ đồng (cuối Q3/2026) và nghĩa vụ trái phiếu 2026–2027. Khi người mua chững lại, tiền vào giảm nhanh nhưng chi phí lãi vay và bảo trì công trình vẫn chạy từng ngày.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 03: SUPPLY CHAIN & PHYSICAL BOTTLENECKS -->
+    <section id="sec-supply" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">CHƯƠNG 03</span>
+          <span class="dossier-meta">CHUỖI CUNG ỨNG VẬT LIỆU, MÁY MÓC &amp; ĐIỀU PHỐI VINCONS</span>
+        </div>
+        <span class="index-num">03 / 04</span>
+      </div>
+
+      <h2 class="section-title">Thép và máy xúc đang dư thừa toàn cầu; nút thắt thật sự nằm ở cát đắp nền và quản lý</h2>
+      <p class="standfirst">Tổng thầu VinCons (tuyển hơn 100.000 công nhân) không tự mua đứt hàng nghìn cỗ máy hay tích trữ sẵn mọi vật liệu — họ điều phối năng lực dư thừa của Việt Nam và công xưởng Trung Quốc.</p>
+
+      <div class="btn-row" role="group" aria-label="Lọc nhóm phân tích chuỗi cung ứng">
+        <button type="button" class="btn-secondary is-active" id="sup-btn-all" onclick="filterSupply('all')">Tất cả chuỗi cung ứng</button>
+        <button type="button" class="btn-secondary" id="sup-btn-surplus" onclick="filterSupply('surplus')">Nguồn cung dồi dào (Thép, Máy móc)</button>
+        <button type="button" class="btn-secondary" id="sup-btn-bottleneck" onclick="filterSupply('bottleneck')">3 Nút thắt thực sự gây nghẽn</button>
+      </div>
+
+      <div class="card-grid" id="supply-cards">
+        <article class="figure-card supply-card" data-kind="surplus">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs);">
+            <span class="index-num">NGUỒN 01 · SẮT THÉP &amp; XI MĂNG</span>
+            <span class="tag-pine">Nội địa dư cung</span>
+          </div>
+          <h3 class="subhead">Việt Nam Top 10 sản xuất thép (&gt;32 triệu tấn/năm)</h3>
+          <p class="prose" style="font-size:0.9375rem; margin-bottom:var(--space-sm);">10 tháng đầu 2026, sản lượng thép thô đạt <strong>gần 26 triệu tấn</strong>. Hòa Phát (14–18 triệu tấn/năm), Formosa Hà Tĩnh, VNSteel, Pomina cùng các hãng xi măng (Vicem, Xuân Thành) đang khát đầu ra nội địa do rào cản thuế xuất khẩu. Các siêu dự án trở thành khách hàng bao tiêu lớn nhất.</p>
+          <p class="muted" style="margin:0;">Tự chủ dài hạn: Vingroup khởi công tổ hợp thép <strong>VinMetal</strong> gần <strong>80.000 tỷ đồng</strong> tại Vũng Áng (5–6 triệu tấn/năm giai đoạn 1 từ 2027) cho thép nhịp lớn, ray cao tốc, xe điện.</p>
+        </article>
+
+        <article class="figure-card supply-card" data-kind="surplus">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs);">
+            <span class="index-num">NGUỒN 02 · MÁY MÓC CỠ LỚN</span>
+            <span class="tag-pine">3 kênh huy động</span>
+          </div>
+          <h3 class="subhead">Gần 2.000 máy thi công 24/7 tại Hạ Long Xanh</h3>
+          <p class="prose" style="font-size:0.9375rem; margin-bottom:var(--space-sm);">Không nhà thầu nào tự mua đứt toàn bộ máy móc. VinCons huy động qua 3 kênh: (1) Mua sỉ/thuê lô lớn cẩu tháp, máy khoan cọc từ hãng Trung Quốc (<strong>XCMG, Sany, Zoomlion, LiuGong</strong>) đang dư thừa qua đối tác như <strong>Tập đoàn 911</strong>; (2) Hợp tác công nghệ cao từ châu Âu/Nhật Bản (như <strong>Siemens Mobility</strong>); (3) Thuê trọn gói hàng trăm nhà thầu phụ.</p>
+          <p class="muted" style="margin:0;">Thép đặc chủng (mái vòm Trống Đồng, ray tàu cao tốc) được đặt gia công tại Trung Quốc, Hàn Quốc, Nhật Bản, châu Âu rồi chở tàu biển về.</p>
+        </article>
+
+        <article class="figure-card supply-card" data-kind="bottleneck" style="border-left: 4px solid var(--error);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs);">
+            <span class="index-num" style="color:var(--error);">NÚT THẮT THỰC SỰ</span>
+            <span class="tag-alert">Rủi ro tiến độ</span>
+          </div>
+          <h3 class="subhead">3 yếu tố quyết định thành bại trên đại công trường</h3>
+          <table class="briefing-table" style="margin-top:var(--space-sm);">
+            <thead>
+              <tr>
+                <th>Điểm nghẽn</th>
+                <th>Bản chất tác động</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>01. Dòng tiền tháng</strong></td>
+                <td>Thanh toán khối lượng vật tư và thuê máy khổng lồ mỗi tháng phải liên tục, không đứt gãy.</td>
+              </tr>
+              <tr>
+                <td><strong>02. Vật liệu san lấp</strong></td>
+                <td><strong>Cát, đất đắp nền, đá xây dựng</strong> tại chỗ không thể nhập khẩu dễ như sắt thép — nguyên nhân gây nghẽn tiến độ số 1 tại Việt Nam.</td>
+              </tr>
+              <tr>
+                <td><strong>03. Quản lý đồng bộ</strong></td>
+                <td>Điều phối hàng nghìn máy móc và hơn <strong>100.000 công nhân</strong> cùng lúc để tránh đội vốn và chậm tiến độ.</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 04: 2026 MACRO INTEREST RATE PARADOX -->
+    <section id="sec-rates" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">CHƯƠNG 04</span>
+          <span class="dossier-meta">NGHỊCH LÝ LÃI SUẤT CUỐI NĂM 2026 &amp; PHÂN TẦNG DÒNG VỐN</span>
+        </div>
+        <span class="index-num">04 / 04</span>
+      </div>
+
+      <h2 class="section-title">Vì sao người dân vay mua nhà chịu lãi 13–16%/năm trong khi siêu dự án có tín dụng riêng?</h2>
+      <p class="standfirst">Tổng dư nợ toàn hệ thống năm 2026 tăng gần 16% lên 21,5 triệu tỷ đồng — tốc độ bơm vốn vào hạ tầng và đại dự án chạy nhanh hơn tiền người dân gửi tiết kiệm.</p>
+
+      <div class="split-layout">
+        <div class="figure-card card-wrapper">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+            <h3 class="subhead" style="margin:0;">Thang lãi suất phân tầng cuối năm 2026</h3>
+            <span class="dossier-meta">%/NĂM</span>
+          </div>
+          <p class="muted" style="margin-top:0; margin-bottom:var(--space-md);">So sánh chi phí vốn giữa nhóm khách hàng mua dự án được hỗ trợ và người vay lẻ ngoài thị trường.</p>
+
+          <div class="viz-box" style="min-height:260px;">
+            <svg class="viz-svg" viewBox="0 0 540 270" role="img" aria-label="Biểu đồ thang lãi suất cuối năm 2026 từ 0% đến 16%">
+              <!-- Vertical axis ticks: 0% to 18% -->
+              <line x1="180" y1="20" x2="180" y2="225" stroke="var(--outline)" stroke-width="1.2"/>
+              <line x1="256" y1="20" x2="256" y2="225" stroke="var(--data-context)" stroke-dasharray="3,3" stroke-width="1"/>
+              <line x1="332" y1="20" x2="332" y2="225" stroke="var(--data-context)" stroke-dasharray="3,3" stroke-width="1"/>
+              <line x1="408" y1="20" x2="408" y2="225" stroke="var(--data-context)" stroke-dasharray="3,3" stroke-width="1"/>
+              <line x1="484" y1="20" x2="484" y2="225" stroke="var(--data-context)" stroke-dasharray="3,3" stroke-width="1"/>
+
+              <text x="180" y="244" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="10.5">0%</text>
+              <text x="256" y="244" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="10.5">4%</text>
+              <text x="332" y="244" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="10.5">8%</text>
+              <text x="408" y="244" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="10.5">12%</text>
+              <text x="484" y="244" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="10.5">16%</text>
+
+              <!-- Tier 1: 0% CĐT support -->
+              <text x="168" y="46" text-anchor="end" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Hỗ trợ dự án lớn (18–24T)</text>
+              <circle cx="180" cy="42" r="6" fill="var(--data-3)"/>
+              <text x="196" y="46" fill="var(--data-3)" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="11.5" font-weight="600">0% (Chủ đầu tư bù lãi đầu kỳ)</text>
+
+              <!-- Tier 2: Deposit 5.4 - 7% -->
+              <text x="168" y="92" text-anchor="end" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Lãi suất tiết kiệm dân cư</text>
+              <rect x="180" y="79" width="102" height="16" rx="2" fill="var(--surface-container-high)"/>
+              <rect x="282" y="79" width="31" height="16" rx="2" fill="var(--data-1)"/>
+              <text x="322" y="91" fill="var(--data-1)" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="11.5" font-weight="600">5,4 – 7,0%</text>
+
+              <!-- Tier 3: Preferential mortgage 9.5 - 12% -->
+              <text x="168" y="138" text-anchor="end" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Vay mua nhà ưu đãi đầu kỳ</text>
+              <rect x="180" y="125" width="180" height="16" rx="2" fill="var(--surface-container-high)"/>
+              <rect x="360" y="125" width="48" height="16" rx="2" fill="var(--data-2)"/>
+              <text x="416" y="137" fill="var(--tertiary)" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="11.5" font-weight="600">9,5 – 12,0%</text>
+
+              <!-- Tier 4: Retail / SME floating outside 11 - 15% & Mortgage floating 13 - 16% -->
+              <text x="168" y="184" text-anchor="end" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Vay thả nổi (Nhà &amp; SME)</text>
+              <rect x="180" y="171" width="209" height="16" rx="2" fill="var(--surface-container-high)"/>
+              <rect x="389" y="171" width="95" height="16" rx="2" fill="var(--data-4)"/>
+              <text x="492" y="183" fill="var(--error)" font-family="Geist Mono, IBM Plex Mono, monospace" font-size="11.5" font-weight="600">13–16%</text>
+              <text x="188" y="206" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Nhóm dân &amp; doanh nghiệp nhỏ vay lẻ chịu phổ biến 11–15%/năm (thả nổi mua nhà 13–16%).</text>
+            </svg>
+          </div>
+        </div>
+
+        <div>
+          <p class="prose">Bốn nguyên nhân trực tiếp kéo mặt bằng lãi suất cho vay năm 2026 neo cao — chọn từng yếu tố để xem cơ chế truyền dẫn:</p>
+
+          <div class="btn-row" role="group" aria-label="Bốn nguyên nhân đẩy lãi suất năm 2026">
+            <button type="button" class="btn-secondary is-active" id="cause-btn-1" onclick="selectCause(1)">01 · Hút vốn siêu dự án</button>
+            <button type="button" class="btn-secondary" id="cause-btn-2" onclick="selectCause(2)">02 · Tiền chạy kênh khác</button>
+            <button type="button" class="btn-secondary" id="cause-btn-3" onclick="selectCause(3)">03 · Tỷ giá &amp; USD</button>
+            <button type="button" class="btn-secondary" id="cause-btn-4" onclick="selectCause(4)">04 · Độ trễ 3–6 tháng</button>
+          </div>
+
+          <div class="figure-card" id="cause-panel" aria-live="polite">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs);">
+              <span class="index-num" id="cause-index">NGUYÊN NHÂN 01</span>
+              <span class="tag-warm" id="cause-tag">CUNG – CẦU VỐN</span>
+            </div>
+            <h3 class="subhead" id="cause-title">Tín dụng tăng gần 16% (21,5 triệu tỷ), chạy nhanh hơn tiền gửi</h3>
+            <p class="prose" id="cause-body" style="margin-bottom:0;">Khi hàng loạt công trình hạ tầng và đại đô thị (cả Nhà nước lẫn tư nhân) đồng loạt khởi công, lượng tiền mặt rút khỏi hệ thống để trả vật liệu và nhân công tăng vọt. Ngân hàng buộc phải tăng lãi suất tiết kiệm để hút tiền nhàn rỗi bù đắp thanh khoản — đầu vào đắt lên khiến lãi suất cho vay đầu ra buộc phải neo cao.</p>
+          </div>
+
+          <details class="briefing-details">
+            <summary>
+              <span>Xem tóm tắt nghịch lý phân tầng tín dụng (2026)</span>
+              <span class="index-num">MỞ RỘNG +</span>
+            </summary>
+            <div class="details-body">
+              <p style="margin:0;">Các tập đoàn làm dự án trọng điểm tiếp cận được cơ chế loại trừ dư nợ mới khỏi room tín dụng (nhóm 18 dự án) và tung gói hỗ trợ <strong>0% trong 18–24 tháng đầu</strong> cho người mua nhà của họ. Ngược lại, người dân và doanh nghiệp nhỏ đi vay lẻ bên ngoài lại chịu trực tiếp mặt bằng thả nổi <strong>11–16%/năm</strong> vì tổng nguồn vốn xã hội đang căng thẳng.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING SYNTHESIS & SOURCES -->
+    <footer class="aside-box reveal-section" style="margin-top:var(--space-md);">
+      <p class="aside-title">ĐIỂM MẤU CHỐT RÚT RA TỪ HỒ SƠ</p>
+      <div class="card-grid" style="gap:var(--space-md); margin-top:var(--space-sm);">
+        <div>
+          <span class="index-num">01 · KHÔNG PHẢI BÀI TOÁN VÉ CỔNG</span>
+          <p style="margin:var(--space-xs) 0 0 0; font-size:0.9375rem;">Công trình biểu tượng chỉ chiếm tỷ lệ rất nhỏ (0,8% diện tích) nhưng là đòn bẩy định giá cho hàng nghìn hecta đất thương mại và giữ quỹ đất 10–15 năm.</p>
+        </div>
+        <div>
+          <span class="index-num">02 · CHẠY NHANH NHƯNG KHÔNG ĐƯỢC DỪNG</span>
+          <p style="margin:var(--space-xs) 0 0 0; font-size:0.9375rem;">Cơ chế 4 van dòng tiền cuốn chiếu và chuỗi cung ứng dư thừa giúp triển khai đồng loạt, nhưng phụ thuộc tuyệt đối vào tốc độ hấp thụ của thị trường nhà ở.</p>
+        </div>
+        <div>
+          <span class="index-num">03 · ÁP LỰC PHÂN TẦNG LÃI SUẤT</span>
+          <p style="margin:var(--space-xs) 0 0 0; font-size:0.9375rem;">Khi tín dụng tăng 16% lên 21,5 triệu tỷ để nuôi các đại công trường, độ trễ ngân hàng và áp lực tỷ giá khiến người vay lẻ chịu lãi 13–16%/năm.</p>
+        </div>
+      </div>
+      <p class="muted" style="margin:var(--space-md) 0 0 0; border-top:1px solid var(--outline-variant); padding-top:var(--space-sm); font-size:0.8125rem;">
+        Nguồn dữ liệu: Tổng hợp từ tài liệu nghiên cứu về cơ cấu vốn các siêu dự án Vingroup (Vinhomes Global Centre, Khu đô thị thể thao Olympic &amp; SVĐ Trống Đồng, Hạ Long Xanh), báo cáo tài chính Vinhomes Q3/2026 (công bố 10/2026), số liệu giải ngân nhóm 18 dự án trọng điểm đến 12/2026, sản lượng thép &amp; dự án VinMetal, và mặt bằng lãi suất Việt Nam cuối năm 2026.
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    /* Safe hoisted navigation handler */
+    function scrollToSection(id) {
+      var target = document.getElementById(id);
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* Section 01: Anchor view switcher */
+    var anchorViews = {
+      scale: {
+        title: `GÓC NHÌN 01 · TỶ LỆ TÀI SẢN MỎ NEO`,
+        html: `<strong>73,3 ha</strong> sân vận động chỉ chiếm <strong>~0,8%</strong> diện tích Khu đô thị thể thao Olympic (<strong>&gt;9.100 ha</strong>, tổng vốn dự kiến <strong>925.000 tỷ đồng</strong>, quy mô <strong>750.000 dân</strong>). Nhiệm vụ của nó là tạo câu chuyện tăng giá cho <strong>&gt;1.700 ha đất ở thương mại</strong> bao quanh.`
+      },
+      window: {
+        title: `GÓC NHÌN 02 · KHÓA QUỸ ĐẤT 10–15 NĂM`,
+        html: `Quỹ đất sạch, liền khoảnh hàng nghìn hecta gần <strong>Vành đai 3.5, Vành đai 4</strong> hay cửa ngõ biển (<strong>Hạ Long Xanh</strong>) ngày càng hiếm. Doanh nghiệp tận dụng cửa sổ chính sách <strong>2025–2028</strong>, tự làm hạ tầng lớn (đại lộ 120 m, sân vận động) để giữ quyền phát triển <strong>10–15 năm tới</strong> trước khi chi phí giải phóng mặt bằng tăng mạnh.`
+      },
+      eco: {
+        title: `GÓC NHÌN 03 · NUÔI BỘ MÁY &amp; HỆ SINH THÁI`,
+        html: `Vingroup sở hữu bộ máy khổng lồ gồm xây dựng (<strong>VinCons</strong>), xe điện (<strong>VinFast</strong>), đường sắt và năng lượng. Họ cần các đại công trường liên tục để tạo việc làm cho chuỗi cung ứng nội bộ, đồng thời dùng lợi nhuận bất động sản làm <strong>"bầu sữa"</strong> nuôi các mảng thâm dụng vốn dài hạn.`
+      }
+    };
+
+    function setAnchorView(key) {
+      var data = anchorViews[key];
+      if (!data) return;
+      var box = document.getElementById('anchor-detail-box');
+      if (box) {
+        box.innerHTML = `<p class="aside-title">${data.title}</p><p class="prose" style="margin-bottom:0;">${data.html}</p>`;
+      }
+      var ids = ['scale', 'window', 'eco'];
+      for (var i = 0; i < ids.length; i++) {
+        var btn = document.getElementById('anchor-btn-' + ids[i]);
+        if (btn) {
+          if (ids[i] === key) btn.classList.add('is-active');
+          else btn.classList.remove('is-active');
+        }
+      }
+      var svgStadium = document.getElementById('svg-stadium');
+      var svgComm = document.getElementById('svg-commercial');
+      var svgRoad = document.getElementById('svg-road');
+      if (svgStadium && svgComm && svgRoad) {
+        svgStadium.setAttribute('stroke-width', key === 'scale' ? '2.5' : '1.5');
+        svgComm.setAttribute('fill-opacity', key === 'scale' ? '0.22' : '0.12');
+        svgRoad.setAttribute('fill', key === 'window' ? 'var(--primary-container)' : 'var(--surface-container-high)');
+      }
+    }
+
+    /* Section 02: 4 Cash-flow valves data */
+    var valveData = {
+      1: {
+        badge: `VAN 01 · NGUỒN THU ĐẦU VÀO`,
+        metric: `30% – 50% – 70% theo tiến độ`,
+        title: `Bán sỉ cho đại gia thứ cấp &amp; thu tiền đặt cọc người mua nhà`,
+        desc: `Thay vì tự xây hết 9.000 ha, chủ đầu tư hoàn thiện hạ tầng trục chính rồi cắt từng phân khu (vài chục đến vài trăm hecta) bán sỉ ngay cho các tập đoàn ngoại như Mitsubishi, Nomura, CapitaLand hoặc nhà đầu tư thứ cấp để thu hàng chục nghìn tỷ tiền tươi sớm. Song song đó, khách mua lẻ đóng tiền theo tiến độ san nền và dựng phối cảnh (30%–50%–70%), tạo dòng tiền gối đầu trả cho nhà thầu thép, xi măng.`,
+        analogy: `Chợ chưa xây xong sạp, tiểu thương đã tranh nhau đặt cọc vì thấy cổng chợ hoành tráng — tiền cọc đó được dùng ngay để xây mái che và mở khu chợ thứ hai.`
+      },
+      2: {
+        badge: `VAN 02 · TÍN DỤNG NGÂN HÀNG`,
+        metric: `176.000 tỷ đã giải ngân (12/2026)`,
+        title: `Thế chấp quyền phát triển khu đất &amp; giải ngân nhỏ giọt theo tiến độ`,
+        desc: `Khác với cá nhân vay 1 tỷ cần sổ đỏ 1,5 tỷ, khi dự án được giao đất và duyệt quy hoạch, quyền phát triển tương lai trở thành tài sản thế chấp hàng trăm nghìn tỷ. Đặc biệt, nhóm 18 dự án trọng điểm quốc gia (tổng nhu cầu hơn 752.000 tỷ, 2026–2028) được NHNN loại trừ dư nợ mới khỏi room tín dụng của ngân hàng, giải ngân từng đợt theo tiến độ móng – tầng trong 5–10 năm.`,
+        analogy: `Chủ đầu tư bỏ ~15% vốn tự có xin giấy phép và san bãi đất, rồi cầm giấy phép đó ra ngân hàng vay 30–40% để dựng cổng chợ và trải đường nhựa.`
+      },
+      3: {
+        badge: `VAN 03 · CHIẾM DỤNG VỐN CHUỖI CUNG ỨNG`,
+        metric: `Công nợ trả chậm 3–6 tháng / LC / Barter`,
+        title: `Mua chịu vật tư từ nhà cung cấp &amp; đổi hàng bằng bất động sản`,
+        desc: `Với vị thế khách hàng "VIP" tiêu thụ hàng triệu tấn thép Hòa Phát hay thuê hàng nghìn máy móc, Vingroup không phải lúc nào cũng trả tiền mặt ngay. Doanh nghiệp đàm phán hợp đồng trả chậm (3–6 tháng), dùng thư bảo lãnh ngân hàng (LC), hoặc đổi hàng (barter) — trả cho nhà thầu bằng chính căn nhà, lô đất trong dự án.`,
+        analogy: `Thay vì rút tiền mặt trả ngay cho người bán thép và chủ xe cẩu, chủ chợ hẹn 3–6 tháng sau trả hoặc chia lại một số sạp chợ tương ứng.`
+      },
+      4: {
+        badge: `VAN 04 · THỊ TRƯỜNG VỐN &amp; QUỐC TẾ`,
+        metric: `3.000 – 9.000 tỷ trái phiếu cuối 2026`,
+        title: `Phát hành trái phiếu, bán cổ phần công ty con &amp; vay hợp vốn ngoại`,
+        desc: `Huy động vốn qua trái phiếu doanh nghiệp để giải phóng mặt bằng, đóng nghĩa vụ đất đai hoặc tái cơ cấu nợ (như lô 3.000 tỷ đầu 12/2026 và các đợt bổ sung tới 9.000 tỷ cuối năm), bán cổ phần tại Vinhomes, Vincom Retail, VinFast, hoặc vay hợp vốn quốc tế từ Singapore, Trung Đông, châu Âu. Tuy nhiên, nhóm BĐS đối mặt nghĩa vụ đáo hạn trái phiếu lớn giai đoạn 2026–2027.`,
+        analogy: `Khi cần mở rộng nhanh trước đối thủ, chủ chợ gọi thêm nhà đầu tư góp cổ phần và phát hành giấy nhận nợ ngắn–trung hạn để quay vòng vốn.`
+      }
+    };
+
+    function selectValve(num) {
+      var v = valveData[num];
+      if (!v) return;
+      var badge = document.getElementById('valve-panel-badge');
+      var metric = document.getElementById('valve-panel-metric');
+      var title = document.getElementById('valve-panel-title');
+      var desc = document.getElementById('valve-panel-desc');
+      var analogy = document.getElementById('valve-panel-analogy');
+      if (badge) badge.textContent = v.badge;
+      if (metric) metric.textContent = v.metric;
+      if (title) title.innerHTML = v.title;
+      if (desc) desc.innerHTML = v.desc;
+      if (analogy) analogy.innerHTML = v.analogy;
+
+      for (var i = 1; i <= 4; i++) {
+        var btn = document.getElementById('valve-btn-' + i);
+        if (btn) {
+          if (i === num) btn.classList.add('is-active');
+          else btn.classList.remove('is-active');
+        }
+      }
+    }
+
+    /* Section 02: Liquidity Stress-Test Simulator (Dedicated handlers per direction) */
+    function clearPresetHighlights() {
+      var pIds = ['preset-base', 'preset-slow', 'preset-freeze'];
+      for (var i = 0; i < pIds.length; i++) {
+        var el = document.getElementById(pIds[i]);
+        if (el) el.classList.remove('is-active');
+      }
+    }
+
+    function applySimPreset(absorption, rate, key) {
+      var sAbs = document.getElementById('slider-absorption');
+      var nAbs = document.getElementById('num-absorption');
+      var sRate = document.getElementById('slider-rate');
+      var nRate = document.getElementById('num-rate');
+      if (sAbs) sAbs.value = absorption;
+      if (nAbs) nAbs.value = absorption;
+      if (sRate) sRate.value = rate;
+      if (nRate) nRate.value = rate;
+      clearPresetHighlights();
+      var activeBtn = document.getElementById('preset-' + key);
+      if (activeBtn) activeBtn.classList.add('is-active');
+      updateSimulator();
+    }
+
+    function syncAbsorptionFromSlider(val) {
+      var nAbs = document.getElementById('num-absorption');
+      if (nAbs) nAbs.value = val;
+      clearPresetHighlights();
+      updateSimulator();
+    }
+    function syncAbsorptionFromNumber(val) {
+      var num = parseFloat(val);
+      if (isNaN(num)) return;
+      if (num < 25) num = 25;
+      if (num > 115) num = 115;
+      var sAbs = document.getElementById('slider-absorption');
+      if (sAbs) sAbs.value = num;
+      clearPresetHighlights();
+      updateSimulator();
+    }
+    function syncRateFromSlider(val) {
+      var nRate = document.getElementById('num-rate');
+      if (nRate) nRate.value = val;
+      clearPresetHighlights();
+      updateSimulator();
+    }
+    function syncRateFromNumber(val) {
+      var num = parseFloat(val);
+      if (isNaN(num)) return;
+      if (num < 6.5) num = 6.5;
+      if (num > 16.5) num = 16.5;
+      var sRate = document.getElementById('slider-rate');
+      if (sRate) sRate.value = num;
+      clearPresetHighlights();
+      updateSimulator();
+    }
+
+    function updateSimulator() {
+      var sAbs = document.getElementById('slider-absorption');
+      var sRate = document.getElementById('slider-rate');
+      if (!sAbs || !sRate) return;
+
+      var absPct = parseFloat(sAbs.value);
+      var ratePct = parseFloat(sRate.value);
+
+      var rAbs = document.getElementById('readout-absorption');
+      var rRate = document.getElementById('readout-rate');
+      if (rAbs) rAbs.textContent = absPct + '%';
+      if (rRate) rRate.textContent = ratePct.toFixed(1).replace('.', ',') + '%';
+
+      /* Illustrative cash-flow ratios anchored to 300kB target & 240.6kB debt */
+      var salesCash = 300 * (absPct / 100) * 0.90; // collected progressive cash
+      var creditDraw = 62 * (0.6 + 0.4 * (absPct / 100)); // progress-linked bank disbursement
+      var totalInflow = salesCash + creditDraw;
+
+      var constructionOut = 195 * (0.65 + 0.35 * (absPct / 100)); // scales partly with pace, never stops completely
+      var interestOut = 240.6 * (ratePct / 100); // interest on 240,622B debt
+      var bondAndUpkeep = 58 + (absPct < 60 ? 14 : 0); // 2026-2027 maturity + idle stadium upkeep drag
+      var totalOutflow = constructionOut + interestOut + bondAndUpkeep;
+
+      var net = totalInflow - totalOutflow;
+
+      /* Map values to SVG scale: 0 to 400k -> x=210 to 650 (440px span -> 1.1px per 1k) */
+      var scale = 1.1;
+      function clampW(val) {
+        var px = Math.round(val * scale);
+        return Math.max(0, Math.min(440, px));
+      }
+
+      var wSales = clampW(salesCash);
+      var wCredit = Math.min(440 - wSales, clampW(creditDraw));
+      var bSales = document.getElementById('bar-inflow-sales');
+      var bCredit = document.getElementById('bar-inflow-credit');
+      var lIn = document.getElementById('lbl-inflow-total');
+      if (bSales) bSales.setAttribute('width', wSales);
+      if (bCredit) {
+        bCredit.setAttribute('x', 210 + wSales);
+        bCredit.setAttribute('width', wCredit);
+      }
+      if (lIn) {
+        lIn.setAttribute('x', Math.min(600, 218 + wSales + wCredit));
+        lIn.textContent = Math.round(totalInflow) + 'k tỷ';
+      }
+
+      var wConst = clampW(constructionOut);
+      var wInt = Math.min(440 - wConst, clampW(interestOut));
+      var wUp = Math.min(440 - wConst - wInt, clampW(bondAndUpkeep));
+      var bConst = document.getElementById('bar-out-const');
+      var bInt = document.getElementById('bar-out-interest');
+      var bUp = document.getElementById('bar-out-upkeep');
+      var lOut = document.getElementById('lbl-out-total');
+      if (bConst) bConst.setAttribute('width', wConst);
+      if (bInt) {
+        bInt.setAttribute('x', 210 + wConst);
+        bInt.setAttribute('width', wInt);
+      }
+      if (bUp) {
+        bUp.setAttribute('x', 210 + wConst + wInt);
+        bUp.setAttribute('width', wUp);
+      }
+      if (lOut) {
+        lOut.setAttribute('x', Math.min(600, 218 + wConst + wInt + wUp));
+        lOut.textContent = Math.round(totalOutflow) + 'k tỷ';
+      }
+
+      var bBuf = document.getElementById('bar-buffer');
+      var lBuf = document.getElementById('lbl-buffer-desc');
+      var banner = document.getElementById('sim-status-banner');
+      var sLabel = document.getElementById('sim-status-label');
+      var nLabel = document.getElementById('sim-net-label');
+      var exp = document.getElementById('sim-explanation');
+
+      var absNet = Math.abs(net).toFixed(1).replace('.', ',');
+      if (nLabel) {
+        nLabel.textContent = `Cán cân dòng tiền minh họa: ${net >= 0 ? '+' : '-'}${absNet} nghìn tỷ / năm`;
+      }
+
+      if (net >= 12) {
+        if (banner) banner.className = 'status-strip status-healthy';
+        if (sLabel) sLabel.textContent = 'TRẠNG THÁI: VÒNG QUAY CUỐN CHIẾU THÔNG SUỐT';
+        if (bBuf) {
+          bBuf.setAttribute('fill', 'var(--data-3)');
+          bBuf.setAttribute('width', Math.min(440, Math.max(48, Math.round(net * 2.8))));
+        }
+        if (lBuf) {
+          lBuf.setAttribute('x', 222 + Math.min(340, Math.max(48, Math.round(net * 2.8))));
+          lBuf.textContent = 'Dòng tiền gối đầu dồi dào';
+        }
+        if (exp) exp.textContent = 'Tốc độ bán sỉ và bán lẻ theo tiến độ đủ bù đắp chi phí thi công (sau trả chậm nhà thầu), lãi vay trên dư nợ 240.622 tỷ đồng và nghĩa vụ đáo hạn trái phiếu.';
+      } else if (net >= -15) {
+        if (banner) banner.className = 'status-strip status-caution';
+        if (sLabel) sLabel.textContent = 'TRẠNG THÁI: CĂNG THẲNG THANH KHOẢN — CẦN TÁI CƠ CẤU NỢ';
+        if (bBuf) {
+          bBuf.setAttribute('fill', 'var(--data-2)');
+          bBuf.setAttribute('width', 44);
+        }
+        if (lBuf) {
+          lBuf.setAttribute('x', 264);
+          lBuf.textContent = 'Biên đệm mỏng, phụ thuộc trái phiếu mới';
+        }
+        if (exp) exp.textContent = 'Khi hấp thụ giảm hoặc lãi suất vượt 12%, dòng tiền từ người mua không còn dư để nuôi các phân khu mới — doanh nghiệp phải tăng phát hành trái phiếu, bán sỉ chiết khấu hoặc giãn tiến độ trả nhà thầu.';
+      } else {
+        if (banner) banner.className = 'status-strip status-critical';
+        if (sLabel) sLabel.textContent = 'CẢNH BÁO: CHẠM "TỬ HUYỆT THANH KHOẢN"';
+        if (bBuf) {
+          bBuf.setAttribute('fill', 'var(--data-4)');
+          bBuf.setAttribute('width', Math.min(440, Math.max(60, Math.round(Math.abs(net) * 2.2))));
+        }
+        if (lBuf) {
+          lBuf.setAttribute('x', 222 + Math.min(300, Math.max(60, Math.round(Math.abs(net) * 2.2))));
+          lBuf.textContent = 'Thiếu hụt dòng tiền ngắn hạn nghiêm trọng';
+        }
+        if (exp) exp.textContent = 'Cỗ máy "lấy mỡ nó rán nó" bị tắc đầu vào khi BĐS đóng băng trong lúc lãi suất thả nổi leo thang. Chi phí bảo trì các công trình khổng lồ (dư thừa công suất) và nợ đáo hạn 2026–2027 tạo sức ép tài chính rất lớn.';
+      }
+    }
+
+    /* Section 03: Supply chain filter */
+    function filterSupply(kind) {
+      var cards = document.querySelectorAll('.supply-card');
+      for (var i = 0; i < cards.length; i++) {
+        var c = cards[i];
+        var ck = c.getAttribute('data-kind');
+        if (kind === 'all' || ck === kind) {
+          c.style.display = '';
+        } else {
+          c.style.display = 'none';
+        }
+      }
+      var btns = ['all', 'surplus', 'bottleneck'];
+      for (var j = 0; j < btns.length; j++) {
+        var b = document.getElementById('sup-btn-' + btns[j]);
+        if (b) {
+          if (btns[j] === kind) b.classList.add('is-active');
+          else b.classList.remove('is-active');
+        }
+      }
+    }
+
+    /* Section 04: 2026 Macro Rate Causes */
+    var rateCauses = {
+      1: {
+        index: `NGUYÊN NHÂN 01`,
+        tag: `CUNG – CẦU VỐN`,
+        title: `Tín dụng tăng gần 16% (21,5 triệu tỷ), chạy nhanh hơn tiền gửi`,
+        body: `Khi hàng loạt công trình hạ tầng và đại đô thị (cả Nhà nước lẫn tư nhân) đồng loạt khởi công, lượng tiền mặt rút khỏi hệ thống để trả vật liệu và nhân công tăng vọt. Ngân hàng buộc phải tăng lãi suất tiết kiệm để hút tiền nhàn rỗi bù đắp thanh khoản — đầu vào đắt lên khiến lãi suất cho vay đầu ra buộc phải neo cao.`
+      },
+      2: {
+        index: `NGUYÊN NHÂN 02`,
+        tag: `DỊCH CHUYỂN KÊNH ĐẦU TƯ`,
+        title: `Tiền nhàn rỗi chảy sang vàng, BĐS, chứng khoán hoặc gửi 1–3 tháng`,
+        body: `Khi giá vàng, bất động sản hoặc chứng khoán có sóng tăng, nhiều người dân thay vì gửi tiết kiệm dài hạn lại rút tiền ra đầu tư hoặc chỉ gửi kỳ hạn rất ngắn (1–3 tháng). Thiếu nguồn vốn dài hạn ổn định, ngân hàng phải trả lãi cao hơn để giữ chân người gửi tiền.`
+      },
+      3: {
+        index: `NGUYÊN NHÂN 03`,
+        tag: `TỶ GIÁ &amp; LÃI SUẤT USD`,
+        title: `Lãi suất USD quốc tế cao kìm chế khả năng hạ lãi suất VND`,
+        body: `Lãi suất đồng USD duy trì ở mức cao khiến dòng vốn ngoại có xu hướng rút về hoặc hạn chế chảy vào các thị trường mới nổi. Để giữ đồng Việt Nam không mất giá quá mạnh và bảo vệ ổn định tỷ giá, Ngân hàng Nhà nước không thể hạ lãi suất xuống quá thấp như giai đoạn trước.`
+      },
+      4: {
+        index: `NGUYÊN NHÂN 04`,
+        tag: `ĐỘ TRỄ HỆ THỐNG`,
+        title: `Huy động giảm nhưng lãi cho vay giảm chậm hơn 3–6 tháng`,
+        body: `Dù từ tháng 10 đến 12/2026, Ngân hàng Nhà nước đã yêu cầu hạ nhiệt lãi suất tiết kiệm, lãi suất cho vay vẫn giảm chậm hơn 3–6 tháng. Nguyên nhân là các ngân hàng vẫn đang phải trả lãi cao cho các sổ tiết kiệm gửi từ giữa năm 2026 và phải giữ biên lợi nhuận cao để dự phòng rủi ro nợ xấu.`
+      }
+    };
+
+    function selectCause(num) {
+      var c = rateCauses[num];
+      if (!c) return;
+      var idx = document.getElementById('cause-index');
+      var tag = document.getElementById('cause-tag');
+      var title = document.getElementById('cause-title');
+      var body = document.getElementById('cause-body');
+      if (idx) idx.textContent = c.index;
+      if (tag) tag.innerHTML = c.tag;
+      if (title) title.innerHTML = c.title;
+      if (body) body.innerHTML = c.body;
+
+      for (var i = 1; i <= 4; i++) {
+        var btn = document.getElementById('cause-btn-' + i);
+        if (btn) {
+          if (i === num) btn.classList.add('is-active');
+          else btn.classList.remove('is-active');
+        }
+      }
+    }
+
+    /* Progressive scroll reveal using IntersectionObserver */
+    (function initReveal() {
+      if (!('IntersectionObserver' in window)) return;
+      var sections = document.querySelectorAll('.reveal-section');
+      var observer = new IntersectionObserver(function(entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('is-visible');
+            entries[i].target.classList.remove('will-animate');
+            observer.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.08 });
+
+      for (var j = 1; j < sections.length; j++) {
+        sections[j].classList.add('will-animate');
+        observer.observe(sections[j]);
+      }
+    })();
+
+    /* Initialize default simulator state */
+    updateSimulator();
+  </script>
+</body>
+</html>
